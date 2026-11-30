@@ -1,18 +1,18 @@
-# Level 7 -> Level 8
+# Level 17 -> Level 18
 ## Objective:
-The password is stored next to the word "millionth" in a file named `data.txt`, located within the home directory. This password will be used to move on to `bandit8`.
+Within the home directory, you must find the only line that has changed between two nearly identical files, `password.old` and `password.new`. The only line that has been changed is the password used for the next level. The level description says that after solving this level, you should see a message that says "Byebye!" when attempting to connect to `bandit18`.
+
 ## Key Concepts & Commands:
-- `grep`: Searches for patterns within a file and displays matching lines.
+- `diff`: Compares two files line by line.
 
 ## Investigation & Troubleshooting 
-- Displaying the contents of `data.txt` using the `cat` command listed hundreds of thousands of words, making manually searching nearly impossible.
-- One command that resolves this issue is the `grep`, which enables search for specific words or patterns within a file.
-- Specified the word "millionth" as the search term in `data.txt`. This printed the entire line containing the matching word, along with the password.
+- Displaying the contents of both files look identical to the naked eye.
+- Used `diff` command to identify the single line that was different.
+
 ```bash
-bandit7@bandit:~$ grep "millionth" data.txt
-millionth ***********
+diff passwords.old passwords.new
 ```
-- After retrieving the password, exited out of the current session and reconnected using the `bandit8` username and the new password to move on to the next level.
+- After retrieving the password, exited out of the current session and reconnected using the `bandit18` username and the new password to move on to the next level. However, this time returned a "Byebye!" message before disconnecting from the `bandit18` server.
 
 ## Lessons Learned
-I learned how to use `grep` to search through a file for specific words or patterns. Unlike the `find` command which is used to search for files or directories based on a specified criteria, `grep` searches at a more granular level inside of a file. This is especially useful in situations when manually searching in a file would be impractical.
+I learned to identify differing contents between two files using the `diff` command. I also looked into different options for the `diff` command such as `-y` which displays the output in two columns and the `-w` which ignores whitespace differences.
