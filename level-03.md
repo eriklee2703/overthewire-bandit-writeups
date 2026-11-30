@@ -23,4 +23,4 @@ bandit2@bandit:~$ cat -- "--spaces in this filename--"
 - After retrieving the password, exited out of the current session and reconnected using the `bandit3` username and the new password to move on to the next level.
 
 ## Lessons Learned
-I learned that filenames that contain spaces require quotations and that there are multiple ways to reference a file.
+I learned that filenames that contain spaces require quotations. I also learned that when a filename starts with a "-", commands will interpret it as a flag unless referenced properly, either using a `./` or `--`. 
