@@ -1,18 +1,18 @@
-# Level 7 -> Level 8
+# Level 15 -> Level 16
 ## Objective:
-The password is stored next to the word "millionth" in a file named `data.txt`, located within the home directory. This password will be used to move on to `bandit8`.
+Retrieve the password for the next level by submitting the password of the current level to port 30001 on localhost using SSL/TLS encryption.
+
 ## Key Concepts & Commands:
-- `grep`: Searches for patterns within a file and displays matching lines.
+- `openssl s_client -connect localhost:30001`: Establishes an SSL/TLS connection to a service listening on port 30001 of the local machine.
 
 ## Investigation & Troubleshooting 
-- Displaying the contents of `data.txt` using the `cat` command listed hundreds of thousands of words, making manually searching nearly impossible.
-- One command that resolves this issue is the `grep`, which enables search for specific words or patterns within a file.
-- Specified the word "millionth" as the search term in `data.txt`. This printed the entire line containing the matching word, along with the password.
+- Since the service requires an SSL/TLS connection, Netcat or Telnet will not work for this level.
+- Instead, used `openssl s_client` which supports SSL/TLS connections and used the `-connect` option to specify the server and the port to connect to.
+
 ```bash
-bandit7@bandit:~$ grep "millionth" data.txt
-millionth ***********
+openssl s_client -connectlocalhost:30001
 ```
-- After retrieving the password, exited out of the current session and reconnected using the `bandit8` username and the new password to move on to the next level.
+- After establishing the connection, submitted the current level's password to the service, which returned the password for the next level.
 
 ## Lessons Learned
-I learned how to use `grep` to search through a file for specific words or patterns. Unlike the `find` command which is used to search for files or directories based on a specified criteria, `grep` searches at a more granular level inside of a file. This is especially useful in situations when manually searching in a file would be impractical.
+I learned how to establish an encrypted connection to a network service using SSL/TLS with OpenSSL, which is a more secured version of the basic TCP connection using Netcat.
