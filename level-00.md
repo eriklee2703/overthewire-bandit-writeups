@@ -19,4 +19,4 @@ Log into OverTheWire Bandit server (`bandit.labs.overthewire.org`) on port 2220 
 - Password characters are not displayed when typing into the SSH password prompt. This is intentional and helps protect passwords from being observed by others.
 
 ## Lessons Learned
-SSH also intentionally hides password input for security reasons, such as preventing shoulder surfing.
+I gained some familiarity with the Unix-based command-line on the Mac terminal. I also learned that SSH intentionally hides password input for security reasons, such as preventing shoulder surfing.
