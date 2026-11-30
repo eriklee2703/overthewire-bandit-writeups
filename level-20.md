@@ -19,4 +19,4 @@ ls -l bandit20-do
 ```
 
 ## Lessons Learned
-I learned the practicality of SetUID which when enabled, allows regular users to gain privileges of the program owner.
+I learned the practicality of SetUID which when enabled, allows regular users to gain privileges of the program owner. I also learned to distinguish the current user and the file owner, since they aren't necessarily the same. Looking deeper into this topic, also learned about SetGID which runs programs with group privileges and a sticky bit that prevents deletion and renaming fils when sharing a directory with multiple users.
