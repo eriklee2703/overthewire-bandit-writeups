@@ -1,18 +1,22 @@
-# Level 7 -> Level 8
+# Level 19 -> Level 20
 ## Objective:
-The password is stored next to the word "millionth" in a file named `data.txt`, located within the home directory. This password will be used to move on to `bandit8`.
+Use the SetUID executable program in the home directory to access the `bandit20` password file inside the usual `/etc/bandit_pass` directory.
 ## Key Concepts & Commands:
-- `grep`: Searches for patterns within a file and displays matching lines.
+- `SetUID`: A special file permission represented with an `s` in the owner's execute position. It allows a program to run with the same privileges as the file's owner, even when another user runs it.
 
 ## Investigation & Troubleshooting 
-- Displaying the contents of `data.txt` using the `cat` command listed hundreds of thousands of words, making manually searching nearly impossible.
-- One command that resolves this issue is the `grep`, which enables search for specific words or patterns within a file.
-- Specified the word "millionth" as the search term in `data.txt`. This printed the entire line containing the matching word, along with the password.
+- Listed the files in the home directory and found an executable file named `bandit20-do`.
+- When checking its permissions using the the long listing format, discovered the owner of the file was `bandit20`, even though the current user was `bandit19`.
+- This level is unique because normally, I wouldn't have access to the `bandit20` file logged in as `bandit19`. However, the `bandit20-do` executable enables `bandit20` privileges to open this file without needing to switch users.
+- Used `./bandit20-do` to run `cat` can access the `bandit20` file.
+
 ```bash
-bandit7@bandit:~$ grep "millionth" data.txt
-millionth ***********
+ls -l bandit20-do
+-rwsr-x--- 1 bandit20 bandit19 14880 Oct 25 13:37 bandit20-do
+
+./bandit20-do cat /etc/bandit_pass/bandit20
+**************
 ```
-- After retrieving the password, exited out of the current session and reconnected using the `bandit8` username and the new password to move on to the next level.
 
 ## Lessons Learned
-I learned how to use `grep` to search through a file for specific words or patterns. Unlike the `find` command which is used to search for files or directories based on a specified criteria, `grep` searches at a more granular level inside of a file. This is especially useful in situations when manually searching in a file would be impractical.
+I learned the practicality of SetUID which when enabled, allows regular users to gain privileges of the program owner.
