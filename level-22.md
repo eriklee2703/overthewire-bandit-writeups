@@ -2,30 +2,53 @@
 
 ## Objective:
 
-Investigate the scheduled cron job by examining `/etc/cron.d/` for the configuration files to find what commands are being executed automatically.
+Investigate the scheduled cron job by examining `/etc/cron.d/` for  configuration files to identify which commands are being executed automatically.
 
 ## Key Concepts & Commands:
-- `cron`: 
-- `cron tab`:
-- `cron job`:
-- `shell script`:
+- `cron`: A background service that automatically runs commands or scripts at scheduled times.
+- `cron tab`: A configuration format used to define a scheduled task. This involves how often to execute, which user should run it, and which command or script to execute. 
+- `cron job`: The individual scheduled command or script.
+- `/etc/cron.d/`: The directory containing all the configuration files for scheduled tasks.
+- `Shell Script`: A file that contains a sequence of commands to automate a task.
 
 ## Investigation & Troubleshooting 
-- To start, needed to understand the client-server communication, where clients requests data or services and servers listen for, process, and respond to those requests.
-- The analogy that clicked for me was a phone call. For example, a client is like someone that initiates a call while the server is like someone waiting by their phone for somebody to call. After they establish a connection, either side can communicate with each other. However, if the client tries calling and there is no receiver, the call won't pickup.
-- So, created a listening server using `nc -l` on `localhost` with a specified port (chose 12345).
+- Started by listing all the files in `/etc/cron.d/` in long format using `ls -l`.
 
 ```bash
-nc -l localhost 12345
+ls -l /etc/cron.d/`
+-r--r----- 1 root root  47 Oct 25 13:37 behemoth4_cleanup
+-rw-r--r-- 1 root root 127 Oct 26 15:51 clean_tmp
+-rw-r--r-- 1 root root 120 Oct 25 13:37 cronjob_bandit22
+-rw-r--r-- 1 root root 122 Oct 25 13:37 cronjob_bandit23
+-rw-r--r-- 1 root root 120 Oct 25 13:37 cronjob_bandit24
+-rw-r--r-- 1 root root 188 Feb 13  2026 e2scrub_all
 ```
-- This command waits to receive a connection. This differs from the `bandit14` solution where Netcat acted as the client and initiated the connection instead.
-- Next, in a separate terminal, logged in as `bandit20`, and created a client connection using `suconnect` on the same port.
+- Identified `cronjob_bandit22` was most likely the file I needed to investigate since I was currently logged in as `bandit21`.
+- Displayed the contents `cronjob_bandit22` to examine its scheduled task.
 
 ```bash
-./suconnect 12345
+cat /etc/cron.d/cronjob_bandit22
+@reboot bandit22 /usr/bin/cronjob_bandit22.sh &> /dev/null
+* * * * * bandit22 /usr/bin/cronjob_bandit22.sh &> /dev/null
 ```
-- Once both sides established a connection, sent the current `bandit20` password through the Netcat listener. `suconnect` verified the password and in return, retrieved the password for the next level since it has SetUID enabled and is owned by `bandit21`.
-   
+- After researching to understand the cron format, I identified that this scheduled task executes a script from `/usr/bin/cronjob_bandit22.sh` running as the `bandit22` user every minute.
+- To further inspect what the shell script is executing, used `cat`  to display its contents.
+
+```bash
+cat /usr/bin/cronjob_bandit22.sh
+#!/bin/bash
+chmod 644 /tmp/t7O6lds9S0RqQh9aMcz6ShpAoZKF7fgv
+cat /etc/bandit_pass/bandit22 > /tmp/t7O6lds9S0RqQh9aMcz6ShpAoZKF7fgv
+```
+- The first line is called a `shebang`, which tells the script to interpret the lines as Bash.
+- The second line changes the permissions of a temporary file, giving the owner read and write access and group and other users read access.
+- The last line reads the contents of the `bandit22` password file and copies it into the temporary file with the output redirection operator.
+- Finally, I used `cat` to retrieve the password from the temporary file.
+
+```bash
+cat /tmp/t7O6lds9S0RqQh9aMcz6ShpAoZKF7fgv
+***********
+```
 
 ## Lessons Learned
-I learned how to establish a connection from both the client and server sides using Netcat. This helped deepen my understanding of client-server communication, where the client initiates the connection and the server waits to receive a connection. This level also reinforced my understanding of SetUID permissions. Since `suconnect` has `bandit21` privileges, it can access and transmit resources that `bandit20` normally wouldn't be able to access.
+I learned how cron automatically executes commands or a script on a scheduled basis. I also learned how to interpret cron job syntax and determine how often a task is executed based on the scheduling fields (`* * * * *`). Additionally, I can now trace a scheduled task from its configuration file to the shell script it executes to investigate what actions were executed. This level shows the security implications of improperly configured file permissions could potentially expose sensitive information, even if the information is stored in a protected directory.
