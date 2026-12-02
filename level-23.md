@@ -3,16 +3,14 @@
 ## Objective:
 Investigate the scheduled cron job by examining /etc/cron.d/ and the shell script it executes to understand how it generates a filename and stores the next password.
 
-NOTE: Looking at shell scripts written by other people is a very useful skill. The script for this level is intentionally made easy to read. If you are having problems understanding what it does, try executing it to see the debug information it prints.
 ## Key Concepts & Commands:
-- `cron`: A background service that automatically runs commands or scripts at scheduled times.
-- `crontab`: A configuration format used to define a scheduled task. This involves how often to execute, which user should run it, and which command or script to execute. 
-- `cron job`: The individual scheduled command or script.
-- `/etc/cron.d/`: The directory containing all the configuration files for scheduled tasks.
-- `Shell Script`: A file that contains a sequence of commands to automate a task.
+- `whoami`: Prints the username of the current account.
+- `md5sum`: Creates an MD5 hash.
+- `$(command)`: This stores an executed command as a variable.
+- `cut -d ' ' -f 1`: Extracts specified sections of text based on the delimiter and field number.
 
 ## Investigation & Troubleshooting 
-- Started by listing all the files in `/etc/cron.d/` in long format using `ls -l`.
+- Like the previous level, started by listing all the files in `/etc/cron.d/` in long format using `ls -l`.
 
 ```bash
 ls -l /etc/cron.d/`
@@ -23,32 +21,42 @@ ls -l /etc/cron.d/`
 -rw-r--r-- 1 root root 120 Oct 25 13:37 cronjob_bandit24
 -rw-r--r-- 1 root root 188 Feb 13  2026 e2scrub_all
 ```
-- Identified `cronjob_bandit22` was most likely the file I needed to investigate since I was currently logged in as `bandit21`.
-- Displayed the contents of `cronjob_bandit22` to examine its scheduled task.
+- This time displayed the contents of `cronjob_bandit23` to examine its scheduled task since I'm currently logged in as `bandit22`.
 
 ```bash
-cat /etc/cron.d/cronjob_bandit22
-@reboot bandit22 /usr/bin/cronjob_bandit22.sh &> /dev/null
-* * * * * bandit22 /usr/bin/cronjob_bandit22.sh &> /dev/null
+cat /etc/cron.d/cronjob_bandit23
+@reboot bandit23 /usr/bin/cronjob_bandit23.sh  &> /dev/null
+* * * * * bandit23 /usr/bin/cronjob_bandit23.sh  &> /dev/null
 ```
-- After researching to understand the cron format, I identified that this scheduled task executes a script from `/usr/bin/cronjob_bandit22.sh` running as the `bandit22` user every minute.
-- To further inspect what the shell script is executing, used `cat` to display its contents.
+- I identified that this scheduled task executes a script from `/usr/bin/cronjob_bandit23.sh` every minute under the `bandit23` user.
+- Further inspected the shell script using `cat` to display its contents.
 
 ```bash
-cat /usr/bin/cronjob_bandit22.sh
+cat /usr/bin/cronjob_bandit23.sh
 #!/bin/bash
-chmod 644 /tmp/t7O6lds9S0RqQh9aMcz6ShpAoZKF7fgv
-cat /etc/bandit_pass/bandit22 > /tmp/t7O6lds9S0RqQh9aMcz6ShpAoZKF7fgv
+
+myname=$(whoami)
+mytarget=$(echo I am user $myname | md5sum | cut -d ' ' -f 1)
+
+echo "Copying passwordfile /etc/bandit_pass/$myname to /tmp/$mytarget"
+
+cat /etc/bandit_pass/$myname > /tmp/$mytarget
 ```
-- The first line is called a `shebang`, which tells the script to interpret the lines as Bash.
-- The second line changes the permissions of a temporary file, giving the owner read and write access and group and other users read access.
-- The last line reads the contents of the `bandit22` password file and copies it into the temporary file with the output redirection operator.
-- Finally, I used `cat` to retrieve the password from the temporary file.
+- The script uses `whoami` to identify which user is executing the task and saves the result in a `myname` variable.
+- The next line creates an MD5 hash from the text "I am user" followed by the `myname` variable. The `cut command` extracts only the hash itself from the output.
+- Initially, I used `whoami` in my terminal where it printed `bandit22`. However, I realized from the cron job's perspective, the script executes as `bandit23`.
+- To identify the hash the script runs, I needed to run the command myself to recreate the hash. 
 
 ```bash
-cat /tmp/t7O6lds9S0RqQh9aMcz6ShpAoZKF7fgv
+echo I am user bandit23 | md5sum | cut -d ' ' -f 1
+8ca319486bfbbc3663ea0fbe81326349
+```
+- Used the resulting hash as the filename to retrieve the password.
+
+```bash
+cat /tmp/8ca319486bfbbc3663ea0fbe81326349
 ***********
 ```
 
 ## Lessons Learned
-I learned how cron automatically executes commands or a script on a scheduled basis. I also learned how to interpret cron job syntax and determine how often a task is executed based on the scheduling fields (`* * * * *`). Additionally, I can now trace a scheduled task from its configuration file to the shell script it executes to investigate what actions were executed. This level shows how the security implications of improperly configured file permissions can potentially expose sensitive information, even if the information is stored in a protected directory.
+I learned about storing command outputs into variables and combining multiple commands with pipes. I also learned how `md5sum` creates hashes the exact inputs affects the resulting hash. Lastly, I realized the importance of understanding commands from the scheduled task's perspective, rather than viewing how I would execute the commands.
