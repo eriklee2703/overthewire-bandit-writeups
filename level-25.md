@@ -36,7 +36,7 @@ wc -l possibilities.txt
 
 10000 possibilities.txt
 ```
--To send `possibilities.txt` to the daemon, I used a pipe to pass the file's contents into Netcat as input. This allowed me to send all the attempts through the same connection.
+- To send `possibilities.txt` to the daemon, I used a pipe to pass the file's contents into Netcat as input. This allowed me to send all the attempts through the same connection.
 - Once Netcat processed the attempts, I redirected its output into another file named `results.txt` so I could review the daemon's responses.
 
 ```bash
