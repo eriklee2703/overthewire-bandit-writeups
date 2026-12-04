@@ -1,54 +1,48 @@
-# Level 21 -> Level 22
+# Level 24 -> Level 25
 
 ## Objective:
 
-Investigate the scheduled cron job by examining `/etc/cron.d/` for configuration files to identify which commands are being executed automatically.
+A daemon is listening on port 30002 and requires the `bandit24` password along with a secret 4-digit PIN to provide the `bandit25` password. Since the PIN is unknown, you need to try all 10,000 possible combinations using brute force. The good thing is that you can send all the attempts through a single connection instead of creating a new connection for each one.
 
 ## Key Concepts & Commands:
-- `cron`: A background service that automatically runs commands or scripts at scheduled times.
-- `crontab`: A configuration format used to define a scheduled task. This involves how often to execute, which user should run it, and which command or script to execute. 
-- `cron job`: The individual scheduled command or script.
-- `/etc/cron.d/`: The directory containing all the configuration files for scheduled tasks.
-- `Shell Script`: A file that contains a sequence of commands to automate a task.
+- `>`: Redirects Netcat's output into a file so the daemon's responses can be reviewed.
+- `>>`: Appends each password and PIN combination to a file without overwriting previous entries.
+- `{0000..9999}`: Generates all 10,000 possible four-digit PINs, including leading zeros.
+- `wc -l`: Counts the number of lines that in a file.
+- `$i`: Retrieves the value stored in the variable i instead of treating i as ordinary text.
 
 ## Investigation & Troubleshooting 
-- Started by listing all the files in `/etc/cron.d/` in long format using `ls -l`.
+- To start, I needed to create a script that would iterate 10,000 times and print the `bandit24` password and a 4-digit PIN using the variable `i`.
+- I first created a temporary directory with `mktemp -d` so that I could work with the script and its output files in a location where I had permission to write.
+- Within the directory, I created a script using `nano`to outline how I wanted it to function.
+- One thing I had to keep in mind was creating a range that maintaining 4-digits every PIN. Normally, a list would display numbers as 0, 1, 2, 3,... and so one, rather than keeping leading zeros.
+- I used `{0000..9999}` to generate the PINS while maintaining the four-digit format.
+- Next, I needed to save each password and PIN combination to a file. I used `>>` so each iteration would append a new attempt instead of overwriting the previous one.
+- The script saved all 10,000 combinations into possibilities.txt.
 
 ```bash
-ls -l /etc/cron.d/`
--r--r----- 1 root root  47 Oct 25 13:37 behemoth4_cleanup
--rw-r--r-- 1 root root 127 Oct 26 15:51 clean_tmp
--rw-r--r-- 1 root root 120 Oct 25 13:37 cronjob_bandit22
--rw-r--r-- 1 root root 122 Oct 25 13:37 cronjob_bandit23
--rw-r--r-- 1 root root 120 Oct 25 13:37 cronjob_bandit24
--rw-r--r-- 1 root root 188 Feb 13  2026 e2scrub_all
-```
-- Identified `cronjob_bandit22` was most likely the file I needed to investigate since I was currently logged in as `bandit21`.
-- Displayed the contents of `cronjob_bandit22` to examine its scheduled task.
-
-```bash
-cat /etc/cron.d/cronjob_bandit22
-@reboot bandit22 /usr/bin/cronjob_bandit22.sh &> /dev/null
-* * * * * bandit22 /usr/bin/cronjob_bandit22.sh &> /dev/null
-```
-- After researching to understand the cron format, I identified that this scheduled task executes a script from `/usr/bin/cronjob_bandit22.sh` running as the `bandit22` user every minute.
-- To further inspect what the shell script is executing, used `cat` to display its contents.
-
-```bash
-cat /usr/bin/cronjob_bandit22.sh
 #!/bin/bash
-chmod 644 /tmp/t7O6lds9S0RqQh9aMcz6ShpAoZKF7fgv
-cat /etc/bandit_pass/bandit22 > /tmp/t7O6lds9S0RqQh9aMcz6ShpAoZKF7fgv
+
+for i in {0000..9999}
+do
+  echo bandit24password $i >> possibilities.txt
+done
 ```
-- The first line is called a `shebang`, which tells the script to interpret the lines as Bash.
-- The second line changes the permissions of a temporary file, giving the owner read and write access and group and other users read access.
-- The last line reads the contents of the `bandit22` password file and copies it into the temporary file with the output redirection operator.
-- Finally, I used `cat` to retrieve the password from the temporary file.
+AFter creating the script, I executed it using `bash` and checked that produced the correct number of attempts with `wc -l`.
 
 ```bash
-cat /tmp/t7O6lds9S0RqQh9aMcz6ShpAoZKF7fgv
-***********
+bash bruteforce.sh
+wc -l possibilities.txt
+
+10000 possibilities.txt
 ```
+-To send `possibilities.txt` to the daemon, I used a pipe to pass the file's contents into Netcat as input. This allowed me to send all the attempts through the same connection.
+- Once Netcat processed the attempts, I redirected its output into another file named `results.txt` so I could review the daemon's responses.
+
+```bash
+cat possibilities.txt | nc localhost 30002 > results.txt
+```
+- After reviewing `results.txt` file, I found the password needed to move to the next level.
 
 ## Lessons Learned
-I learned how cron automatically executes commands or a script on a scheduled basis. I also learned how to interpret cron job syntax and determine how often a task is executed based on the scheduling fields (`* * * * *`). Additionally, I can now trace a scheduled task from its configuration file to the shell script it executes to investigate what actions were executed. This level shows how the security implications of improperly configured file permissions can potentially expose sensitive information, even if the information is stored in a protected directory.
+- I learned to create a brute-force script that automates 10,000 password attempts in just a few seconds. I also learned the difference between appending output to a file with `>>` and overwriting a file with `>`. I got more practice using Bash loops, variables, pipes, and redirection to automate a task rather than manually entering each attempt.
