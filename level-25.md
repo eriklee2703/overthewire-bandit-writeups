@@ -28,7 +28,7 @@ do
   echo bandit24password $i >> possibilities.txt
 done
 ```
-AFter creating the script, I executed it using `bash` and checked that produced the correct number of attempts with `wc -l`.
+After creating the script, I executed it using `bash` and checked that produced the correct number of attempts with `wc -l`.
 
 ```bash
 bash bruteforce.sh
