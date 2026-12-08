@@ -51,4 +51,4 @@ exit 0
 - This gave me access to the regular shell as `bandit26`.
 
 ## Lessons Learned
-I learned how the shell acts as the translator between the operating system to the user. I now understand how different programs can be used as login shells and how to break out of a restricted environment using the interactive text editor, `vi`. I also familiarized myself with Vim and some of its basic interactive commands such as `i`, `esc`, `:wq`, `:q`, and `v`.
+Some takeaways I gained from this lab was learning how the shell acts as the translator between the operating system to the user. I now understand different programs can be used as login shells and learned how to break out of a restricted environment using the interactive text editor, `vi`. I also familiarized myself with Vim and some of its basic interactive commands such as `i`, `esc`, `:wq`, `:q`, and `v`.
