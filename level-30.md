@@ -1,55 +1,83 @@
 # Level 29 -> Level 30
 
 ## Objective:
-Download the git repository at `ssh://bandit29-git@bandit.labs.overthewire.org/home/bandit29-git/repo on port 2220`. Use the same password from `bandit29` to access `bandit29-git`. 
+Download the Git repository at `ssh://bandit29-git@bandit.labs.overthewire.org/home/bandit29-git/repo on port 2220`. Use the same password from `bandit29` to access `bandit29-git`. 
 
 ## Key Concepts & Commands:
-- `commit`: A saved snapshot of a repository at a specific moment in time.
-- `git log --oneline`: Displays the commit history in a condensed, single-line format.
-- `git show <commit-id>`: Displays information about a specific commit, including changes made.
+- `branch`: Separated line of development within a repository.
+- `git switch -c --track`: Creates a local branch from a remote branch and switches to it.
+- `git branch`: Displays local branches.
+- `git branch -a`: Displays both branches and remote-tracking branches.
 
 ## Investigation & Troubleshooting 
-- I downloaded the git repository just like the previous level. Since I already had a folder named `repo` from the last level, I renamed the repository to `repo-level-28` to keep them separate.
+- After downloading the Git repository just like the previous level, I renamed the folder name to `repo-level-29` to keep the folders separate.
 
 ```bash
-GIT_SSH_COMMAND="ssh -p 2220" git clone ssh://bandit28-git@bandit.labs.overthewire.org/home/bandit28-git/repo repo-level-28
+GIT_SSH_COMMAND="ssh -p 2220" git clone ssh://bandit29-git@bandit.labs.overthewire.org/home/bandit29-git/repo repo-level-29
 ```
 
-- Inside the repository, I found a `README.md` file. However, when displaying its contents, I noticed the password had been redacted.
+- Inside the repository, I found a `README.md` file. When I tried displaying its contents with `cat`, I was unable to find the password.
 
 ```bash
 cat README.md
 
 # Bandit Notes
-Some notes for level29 of bandit.
+Some notes for bandit30 of bandit.
 
 ## credentials
 
-- username: bandit29
-- password: xxxxxxxxxx
+- username: bandit30
+- password: <no passwords in production!>
 ```
-- I realized that the current version of the file must've removed the password.
-- Since Git tracks changes to files through commits, I wanted to see if an earlier version contained the original password.
-- In order to check the version history of a file, I used `git log --oneline` to get a condensed view of the commit history.
+- I also tried viewing the commit history, but it only showed a change to the username and no password.
+- After doing some research, I realized that Git contains branches, meaning there was a possibility that other branches in the repository contained different information.
+- I first listed branches that were local to my computer using `git branch`.
 
 ```bash
-git log --oneline
-801b85f (HEAD -> master, origin/master, origin/HEAD) fix info leak
-df10da1 add missing data
-388bcd3 initial commit of README.md
+git branch
+
+* master
 ```
-- I identified three separate commits with their abbreviated hashes. the commit messages gave me an idea of what changes had been made. The top commit in particular, named "fix info leak," suggests that someone had removed sensitive information. To view the changes made, I used `git show` followed by its commit hash.
+- This showed that `master` was the only local branch on my Mac.
+- To view all the branches, including remote-tracking branches, I used the `-a` option.
+```bash
+git branch -a
+
+* master
+  remotes/origin/HEAD -> origin/master
+  remotes/origin/dev
+  remotes/origin/master
+  remotes/origin/sploits-dev
+```
+- The repository contained two remote-tracking branches named `origin/dev` and `origin/sploits-dev`.
+- To switch to these branches, I first needed to create local branches based on them.
+- This can be achieved using the following the command: `git switch -c <local-branch-name> --track origin/<remote-branch-name>`.
+- The `-c` option crerates a new local branch and switches to it, while `--track` connects the local branch to the corresponding remote branch.
+- I first created `origin/sploits-dev` as a local branch to see if it contained any changes to the `README.md` file. However, there were no changes that revealed the password.
+- I then moved to `origin/dev` to see if contained anything different.
 
 ```bash
-git show 801b85f
-...
- - username: bandit29
--- password: [Bandit 29 Password]
-+- password: xxxxxxxxxx
+git switch -c dev --track origin/dev
+
+git branch
+* dev
+  master
+  sploits
 ```
-- The output shows that the password had been removed and replaced with X's.
-- I also wanted to understand the full version history. So, I also viewed the contents of the other two commits.
-- For the full picture, the original commit created the `README` file with "<TBD>" as the password. The second commit added the actual password. Finally, the last commit removed the password and replaced it with X's.
+- After switching to `dev`, I displayed the `README.md` file again using `cat`.
+
+```bash
+cat README.md
+
+# Bandit Notes
+Some notes for bandit30 of bandit.
+
+## credentials
+
+- username: bandit30
+- password: [Bandit 30 password]
+```
+- This time, I was able to find the password for the next level.
 
 ## Lessons Learned
-I learned how Git tracks changes through commits and allows users to look back at previous versions of a repository. I became more familiar with commands such as `git log` to view the commit history and `git show` to inspect specific commits and the changes made.
+From this level, I learned about Git branches and how they allow users to work on separate lines of development without directly affecting the main branch. Branches can be later merged into the main branch. I also learned how to identify remote-tracking branches and create local branches from them. This helped explore different versions of the repository and find information that wasn't available on the current branch.
