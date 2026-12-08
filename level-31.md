@@ -4,81 +4,42 @@
 Download the Git repository at `ssh://bandit30-git@bandit.labs.overthewire.org/home/bandit30-git/repo on port 2220`. Use the same password from `bandit30` to access `bandit30-git`. 
 
 ## Key Concepts & Commands:
-- `branch`: Separated line of development within a repository.
-- `git switch -c --track`: Creates a local branch from a remote branch and switches to it.
-- `git branch`: Displays local branches.
-- `git branch -a`: Displays both branches and remote-tracking branches.
+- `Git tags`: References to specific points in a repository's history, usually used to mark versions or releases.
+- `git tag`: Lists the tags in a repository.
+- `git show`: Displays information for a specified tag, commit, or other Git objects.
 
 ## Investigation & Troubleshooting 
-- After downloading the Git repository just like the previous level, I renamed the folder name to `repo-level-29` to keep the folders separate.
+- After downloading the Git repository just like the previous level, I cloned it into a folder named `repo-level-30` to keep my folders organized.
 
 ```bash
-GIT_SSH_COMMAND="ssh -p 2220" git clone ssh://bandit29-git@bandit.labs.overthewire.org/home/bandit29-git/repo repo-level-29
+GIT_SSH_COMMAND="ssh -p 2220" git clone ssh://bandit30-git@bandit.labs.overthewire.org/home/bandit30-git/repo repo-level-30
 ```
 
-- Inside the repository, I found a `README.md` file. When I tried displaying its contents with `cat`, I was unable to find the password.
-
-```bash
-cat README.md
-
-# Bandit Notes
-Some notes for bandit30 of bandit.
-
-## credentials
-
-- username: bandit30
-- password: <no passwords in production!>
-```
-- I also tried viewing the commit history, but it only showed a change to the username and no password.
-- After doing some research, I realized that Git contains branches, meaning there was a possibility that other branches in the repository contained different information.
-- I first listed branches that were local to my computer using `git branch`.
-
-```bash
-git branch
-
-* master
-```
-- This showed that `master` was the only local branch on my Mac.
-- To view all the branches, including remote-tracking branches, I used the `-a` option.
-```bash
-git branch -a
-
-* master
-  remotes/origin/HEAD -> origin/master
-  remotes/origin/dev
-  remotes/origin/master
-  remotes/origin/sploits-dev
-```
-- The repository contained two remote-tracking branches named `origin/dev` and `origin/sploits-dev`.
-- To switch to these branches, I first needed to create local branches based on them.
-- This can be achieved using the following the command: `git switch -c <local-branch-name> --track origin/<remote-branch-name>`.
-- The `-c` option crerates a new local branch and switches to it, while `--track` connects the local branch to the corresponding remote branch.
-- I first created `origin/sploits-dev` as a local branch to see if it contained any changes to the `README.md` file. However, there were no changes that revealed the password.
-- I then moved to `origin/dev` to see if contained anything different.
-
-```bash
-git switch -c dev --track origin/dev
-
-git branch
-* dev
-  master
-  sploits
-```
-- After switching to `dev`, I displayed the `README.md` file again using `cat`.
+- Inside the repository was a `README.md` file. The file itself however, was essentially empty.
 
 ```bash
 cat README.md
-
-# Bandit Notes
-Some notes for bandit30 of bandit.
-
-## credentials
-
-- username: bandit30
-- password: [Bandit 30 password]
+...
++just an epmty file... muahaha
 ```
-- This time, I was able to find the password for the next level.
+- I tried viewing the commit history with `git log`, but didn't show any additional commits. I also checked for any other branches using  `git branch -a`, but did not list any new branches to investigate.
+- That's when I learned another place I can search: Git tags. Tags are like sticky notes for branches where they reference specific points in a repository's history. They're most commonly used to mark version updates or releases.
+- There are two types of tags: lightweight and annotated tags. Lightweight tags are simple references to a commit, similar to a bookmark. Annotated tags provide additional information, such as release notes, date, and a message.
+- To view tags in the repository, I used `git tag`.
 
+```bash
+git tag
+
+secret
+```
+- I identified a tag named `secret`. To view its contents, I used `git show`
+followed by the tag name.
+
+```bash
+git show secret
+[Bandit 31 password]
+```
+- Here, I was able to find the password for `bandit31`.
 
 ## Lessons Learned
-From this level, I learned about Git branches and how they allow users to work on separate lines of development without directly affecting the main branch. Branches can be later merged into the main branch. I also learned how to identify remote-tracking branches and create local branches from them. This helped explore different versions of the repository and find information that wasn't available on the current branch.
+In this lab, I learned tags can be used to identify specific points a repository's history. Although they're most commonly used to mark versions or releases, they can also be used to make notes on the commit history or branches. I also learned the difference between lightweight and annotated tags and how they can be useful when working with Git.
