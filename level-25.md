@@ -45,4 +45,4 @@ cat possibilities.txt | nc localhost 30002 > results.txt
 - After reviewing `results.txt` file, I found the password needed to move to the next level.
 
 ## Lessons Learned
-- I learned to create a brute-force script that automates 10,000 password attempts in just a few seconds. I also learned the difference between appending output to a file with `>>` and overwriting a file with `>`. I got more practice using Bash loops, variables, pipes, and redirection to automate a task rather than manually entering each attempt.
+- I learned to create a brute-force script that automates 10,000 password attempts in just a few seconds. I also learned the difference between appending output to a file with `>>` and overwriting a file with `>`. I got more practice using Bash loops, variables, pipes, and redirection to automate a task, rather than manually entering each attempt.
