@@ -52,4 +52,4 @@ git show 801b85f
 - For the full picture, the original commit created the `README` file with "<TBD>" as the password. The second commit added the actual password. Finally, the last commit removed the password and replaced it with X's.
 
 ## Lessons Learned
-I learned how Git tracks changes through commits and allows users to look back at previous versions of a repository. I became more familiar with commands such as `git log` to view the commit history and `git show` to inspect specific commits and the changes made.
+From this lab, I learned how Git tracks changes through commits and allows users to look back at previous versions of a repository. I became more familiar with commands such as `git log` to view the commit history and `git show` to inspect specific commits and the changes made. This is relevant to cybersecurity where removing sensitive information from the latest version of a file doesn't necessarily remove it from the repository's history. Previous commits can still expose sensitive information, posing as a potential security risk.
