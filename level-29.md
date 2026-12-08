@@ -1,7 +1,7 @@
 # Level 28 -> Level 29
 
 ## Objective:
-Download the git repository at `ssh://bandit28-git@bandit.labs.overthewire.org/home/bandit28-git/repo on port 2220`. Use the same password from `bandit28` to access `bandit28-git`. 
+Download the Git repository at `ssh://bandit28-git@bandit.labs.overthewire.org/home/bandit28-git/repo on port 2220`. Use the same password from `bandit28` to access `bandit28-git`. 
 
 ## Key Concepts & Commands:
 - `commit`: A saved snapshot of a repository at a specific moment in time.
@@ -9,7 +9,7 @@ Download the git repository at `ssh://bandit28-git@bandit.labs.overthewire.org/h
 - `git show <commit-id>`: Displays information about a specific commit, including changes made.
 
 ## Investigation & Troubleshooting 
-- I downloaded the git repository just like the previous level. Since I already had a folder named `repo` from the last level, I renamed the repository to `repo-level-28` to keep them separate.
+- I downloaded the Git repository just like the previous level. Since I already had a folder named `repo` from the last level, I renamed the repository to `repo-level-28` to keep them separate.
 
 ```bash
 GIT_SSH_COMMAND="ssh -p 2220" git clone ssh://bandit28-git@bandit.labs.overthewire.org/home/bandit28-git/repo repo-level-28
