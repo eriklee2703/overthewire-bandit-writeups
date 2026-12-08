@@ -40,4 +40,4 @@ cat README
 The password to the next level is: [REDACTED]
 ```
 ## Lessons Learned
-I learned about Git and how to clone a remote repository onto my local machine. I also learned how Git uses SSH to connect to remote repositories and how to specify additional SSH options, such as a non-default port, using `GIT_SSH_COMMAND`.
+In this lab, I learned about Git and how to clone a remote repository onto my local machine. I also learned how Git uses SSH to connect to remote repositories and how to specify additional SSH options, such as a non-default port, using `GIT_SSH_COMMAND`.
