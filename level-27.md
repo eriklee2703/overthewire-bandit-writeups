@@ -14,4 +14,4 @@ Use the SetUID executable program in the home directory to access the `bandit27`
 ```
 
 ## Lessons Learned
-The problem description for this level provided very few hints, so I had to figure out what steps to take on my own. This gave me an opportunity to practice troubleshooting and problem-solving without relying on much direction.
+The problem description for this level provided very few hints, so I had to figure out what steps to take on my own. This gave me an opportunity to practice troubleshooting and problem-solving without relying on much information.
