@@ -1,7 +1,7 @@
 # Level 27 -> Level 28
 
 ## Objective:
-Download the git repository at `ssh://bandit27-git@bandit.labs.overthewire.org/home/bandit27-git/repo on port 2220`. Use the same password from `bandit27`  to access `bandit27-git`. Make sure git is installed locally on your device.
+Download the Git repository at `ssh://bandit27-git@bandit.labs.overthewire.org/home/bandit27-git/repo on port 2220`. Use the same password from `bandit27`  to access `bandit27-git`. Make sure Git is installed locally on your device.
 
 ## Key Concepts & Commands:
 - `git`: A version control system that tracks changes to files and maintains their version history.
