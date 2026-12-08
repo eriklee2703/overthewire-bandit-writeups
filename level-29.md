@@ -1,43 +1,55 @@
 # Level 28 -> Level 29
 
 ## Objective:
-Download the git repository at `ssh://bandit28-git@bandit.labs.overthewire.org/home/bandit28-git/repo on port 2220`. Use the same password from `bandit28` to access `bandit28-git`. Make sure git is installed locally on your device.
+Download the git repository at `ssh://bandit28-git@bandit.labs.overthewire.org/home/bandit28-git/repo on port 2220`. Use the same password from `bandit28` to access `bandit28-git`. 
 
 ## Key Concepts & Commands:
-- `git`: A version control system that tracks changes to files and maintains their version history.
-- `git --version`: Checks whether Git is installed and displays its version.
-- `GIT_SSH_COMMAND`: An environment variable that allows you to specify SSH options Git uses when connecting to a remote repository.
-- `git clone`: Creates a local copy of an existing Git repository, including its files and version history.
+- `commit`: A saved snapshot of a repository at a specific moment in time.
+- `git log --oneline`: Displays the commit history in a condensed, single-line format.
+- `git show <commit-id>`: Displays information about a specific commit, including changes made.
 
 ## Investigation & Troubleshooting 
-- Before working on the level, I needed to familiarize myself with Git. Git is a software tool that tracks changes to files over time. It maintains version history with snapshots of files and their specific changes.
-- In order to use Git, I first checked whether it was installed on my Mac using `git --version`.
+- I downloaded the git repository just like the previous level. Since I already had a folder named `repo` from the last level, I renamed the repository to `repo-level-28` to keep them separate.
 
 ```bash
-git --version
-git version 2.39.5 (Apple Git-154)
+GIT_SSH_COMMAND="ssh -p 2220" git clone ssh://bandit28-git@bandit.labs.overthewire.org/home/bandit28-git/repo repo-level-28
 ```
-- A Git repository is a directory that contains project files along with Git's version history and metadata. In order to retrieve the Git repository, I needed to use `git clone` to create a local copy on my computer.
-- This level also specifies that the Git repository is on port 2220. However, I couldn't simply just run SSH port option to the repository URL. I needed to specify the SSH command Git should use through the `GIT_SSH_COMMAND` environment variable. This allows to pass SSH-specific options, such as `-p 2220`. With all the pieces necessary, I retrieved the repository with this format: `GIT_SSH_COMMAND="command" git clone <repository>`.
+
+- Inside the repository, I found a `README.md` file. However, when displaying its contents, I noticed the password had been redacted.
 
 ```bash
-GIT_SSH_COMMAND="ssh -p 2220" git clone ssh://bandit27-git@bandit.labs.overthewire.org/home/bandit27-git/repo
-Cloning into 'repo'...
+cat README.md
+
+# Bandit Notes
+Some notes for level29 of bandit.
+
+## credentials
+
+- username: bandit29
+- password: xxxxxxxxxx
 ```
-- The SSH connection prompted me for a password where I used the `bandit27` password I retrieved from the previous level to successfully clone `bandit27-git`.
+- I realized that the current version of the file must've removed the password.
+- Since Git tracks changes to files through commits, I wanted to see if an earlier version contained the original password.
+- In order to check the version history of a file, I used `git log --oneline` to get a condensed view of the commit history.
 
 ```bash
-cd repo
-ls -la
+git log --oneline
+801b85f (HEAD -> master, origin/master, origin/HEAD) fix info leak
+df10da1 add missing data
+388bcd3 initial commit of README.md
+```
+- I identified three separate commits with their abbreviated hashes. the commit messages gave me an idea of what changes had been made. The top commit in particular, named "fix info leak," suggests that someone had removed sensitive information. To view the changes made, I used `git show` followed by its commit hash.
+
+```bash
+git show 801b85f
 ...
-drwxr-xr-x  12 erik_lee  staff   384 Dec  7 15:57 .git
--rw-r--r--   1 erik_lee  staff    68 Dec  7 15:57 README
+ - username: bandit29
+-- password: [Bandit 29 Password]
++- password: xxxxxxxxxx
 ```
-- Listing the files in the repository, I identified a file named `README`. Inside the file was the password for `bandit28`.
+- The output shows that the password had been removed and replaced with X's.
+- I also wanted to understand the full version history. So, I also viewed the contents of the other two commits.
+- For the full picture, the original commit created the `README` file with "<TBD>" as the password. The second commit added the actual password. Finally, the last commit removed the password and replaced it with X's.
 
-```bash
-cat README
-The password to the next level is: [REDACTED]
-```
 ## Lessons Learned
-I learned about Git and how to clone a remote repository onto my local machine. I also learned how Git uses SSH to connect to remote repositories and how to specify additional SSH options, such as a non-default port, using `GIT_SSH_COMMAND`.
+I learned how Git tracks changes through commits and allows users to look back at previous versions of a repository. I became more familiar with commands such as `git log` to view the commit history and `git show` to inspect specific commits and the changes made.
