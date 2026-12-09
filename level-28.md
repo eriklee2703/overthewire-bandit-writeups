@@ -1,4 +1,4 @@
-# Level 27 -> Level 28
+# Level 27 -> Level 28: Cloning a Git Repository
 
 ## Objective:
 Download the Git repository at `ssh://bandit27-git@bandit.labs.overthewire.org/home/bandit27-git/repo on port 2220`. Use the same password from `bandit27`  to access `bandit27-git`. Make sure Git is installed locally on your device.
