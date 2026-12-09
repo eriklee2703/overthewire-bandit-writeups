@@ -1,4 +1,4 @@
-# Level 29 -> Level 30
+# Level 29 -> Level 30: Exploring Git Branches
 
 ## Objective:
 Download the Git repository at `ssh://bandit29-git@bandit.labs.overthewire.org/home/bandit29-git/repo on port 2220`. Use the same password from `bandit29` to access `bandit29-git`. 
