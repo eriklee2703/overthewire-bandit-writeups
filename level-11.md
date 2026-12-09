@@ -1,4 +1,4 @@
-# Level 10 -> Level 11
+# Level 10 -> Level 11: Decoding Base64
 ## Objective:
 The password is stored in a `data.txt` file which is encoded in `base64`.
 
