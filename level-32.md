@@ -1,4 +1,4 @@
-# Level 31 -> Level 32
+# Level 31 -> Level 32: Adding, Committing, and Pushing Changes to Git
 
 ## Objective:
 Download the Git repository at `ssh://bandit31-git@bandit.labs.overthewire.org/home/bandit31-git/repo on port 2220`. Use the same password from `bandit31` to access `bandit31-git`. 
