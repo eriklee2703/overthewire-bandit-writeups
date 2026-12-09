@@ -1,4 +1,4 @@
-# Level 30 -> Level 31
+# Level 30 -> Level 31: Discovering Hidden Information in Git Tags
 
 ## Objective:
 Download the Git repository at `ssh://bandit30-git@bandit.labs.overthewire.org/home/bandit30-git/repo on port 2220`. Use the same password from `bandit30` to access `bandit30-git`. 
