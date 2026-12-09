@@ -1,4 +1,5 @@
 # Level 3 -> Level 4: Finding Hidden Files
+
 ## Objective:
 Locate a hidden file within the `inhere` directory. The password stored in the file will be used to log into `bandit4`.
 ## Key Concepts & Commands:
