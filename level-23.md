@@ -1,4 +1,4 @@
-# Level 22 -> Level 23
+# Level 22 -> Level 23: Using MD5 Hashes and Command Substitution
 
 ## Objective:
 Investigate the scheduled cron job by examining /etc/cron.d/ and the shell script it executes to understand how it generates a filename and stores the next password.
