@@ -1,4 +1,4 @@
-# Level 18 -> Level 19
+# Level 18 -> Level 19: Executing Commands Through SSH
 
 ## Objective:
 The `.bashrc` has been modified to log the user out when attempting to access the interactive shell through SSH. However, the password, is stored in a file called `readme` in the home directory. Find a way to obtain the password in the file without needing to open the interactive shell.
