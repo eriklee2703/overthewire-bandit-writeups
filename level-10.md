@@ -1,4 +1,5 @@
 # Level 9 -> Level 10: Extracting Readable Strings from Binary Data
+
 ## Objective:
 The password is stored in a file named `data.txt` and is one of the few human-readable strings within the file. The password is preceded by several "=" characters. Create the appropriate search command to identify the password and use it to proceed to the next level.
 
