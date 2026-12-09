@@ -1,4 +1,4 @@
-# Level 4 -> Level 5
+# Level 4 -> Level 5: Identifying Human-Readable Files
 ## Objective:
 Locate the password in the only human-readable file within the inhere directory. The password stored in the file will be used to log into `bandit5`.
 ## Key Concepts & Commands:
