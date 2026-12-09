@@ -1,4 +1,4 @@
-# Level 20 -> Level 21
+# Level 20 -> Level 21: Establishing a Netcat Listener and Client Connection
 
 ## Objective:
 Using a SetUID binary called `suconnect` in the home directory, connect to the `localhost` on a specified port. The binary will act as a client and receives the `bandit20` password from the listening server. If the password is correct, it will send back the password for `bandit21`.
