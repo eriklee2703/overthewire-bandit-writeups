@@ -1,4 +1,4 @@
-# Level 25 -> Level 26
+# Level 25 -> Level 26: Escaping a Restricted Shell with Vim
 
 ## Objective
 
