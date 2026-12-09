@@ -1,4 +1,4 @@
-# Level 13 -> Level 14
+# Level 13 -> Level 14: Authenticating with an SSH Private Key
 ## Objective:
 Locate and use the provided private SSH key to authenticate as `bandit14`. The password is stored in /etc/bandit_pass/bandit14 and can only be read by user bandit14. 
 
