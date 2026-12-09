@@ -1,4 +1,4 @@
-# Level 1 -> Level 2
+# Level 1 -> Level 2: Reading Files with Special Characters
 ## Objective:
 Locate and open the file called `-` in the home directory. The password stored in the file will be used to log into `bandit2`.
 ## Key Concepts & Commands:
