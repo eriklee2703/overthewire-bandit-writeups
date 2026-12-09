@@ -1,4 +1,4 @@
-# Level 14 -> Level 15
+# Level 14 -> Level 15: Connecting to a Local Port with Netcat
 
 ## Objective:
 Use the password stored in `/etc/bandit_pass/bandit14` and submit to port 30000 on `localhost` to retrieve the next password.
