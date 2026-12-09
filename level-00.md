@@ -1,4 +1,5 @@
-# Level 0
+# Level 0: SSH Basics
+
 ## Objective:
 Log into OverTheWire Bandit server (`bandit.labs.overthewire.org`) on port 2220 using the starting credentials (`bandit0` / `bandit0`) via SSH. 
 
