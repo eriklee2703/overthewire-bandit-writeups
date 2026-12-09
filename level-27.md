@@ -1,4 +1,4 @@
-# Level 26 -> Level 27
+# Level 26 -> Level 27: Using a SUID Binary to Access Another User's Files
 ## Objective:
 Use the SetUID executable program in the home directory to access the `bandit27` password file inside the usual `/etc/bandit_pass` directory.
 ## Key Concepts & Commands:
