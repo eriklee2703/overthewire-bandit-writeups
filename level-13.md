@@ -1,6 +1,8 @@
-# Level 12 -> Level 13
+# Level 12 -> Level 13: Reversing a Hexdump and Decompressing Files
+
 ## Objective:
 Locate the password stored in data.txt file, which is a hexadecimal dump of a file that has been repeatedly compressed. Create a directory under /tmp to work in, preferably using the `mktemp -d` command. Then copy the data file using `cp`, and rename it using `mv`.
+
 ## Key Concepts & Commands:
 - `mktemp -d`: Creates a temporary directory inside the `/tmp` folder.
 - `cp`: Copies a file into another directory.
