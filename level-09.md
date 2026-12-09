@@ -1,4 +1,4 @@
-# Level 8 -> Level 9
+# Level 8 -> Level 9: Finding a Unique Line with `sort` and `uniq`
 ## Objective:
 The password is located in a file named `data.txt` within the home directory. The password is the only line of text that appears once. The password will be used to log into `bandit9`.
 
