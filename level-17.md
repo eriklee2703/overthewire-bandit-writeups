@@ -1,4 +1,4 @@
-# Level 16 -> Level 17
+# Level 16 -> Level 17: Scanning Ports and Identifying Services
 
 ## Objective:
 Retrieve the credentials of the next level by submitting the password of the current level to a port on localhost in the range 31000 to 32000. Identify which of these ports have a server listening on them. Then find out which of those speak SSL/TLS and which don’t. There is only one server that will give the next credentials, the others will simply send back to you whatever you send to it.
