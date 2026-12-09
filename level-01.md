@@ -1,4 +1,4 @@
-# Level 0 -> Level 1
+# Level 0 -> Level 1: Reading a File with `cat`
 ## Objective:
 Locate and open the file called `readme` in the home directory. The password stored within the file will be used to log into `bandit1`.
 ## Key Concepts & Commands:
