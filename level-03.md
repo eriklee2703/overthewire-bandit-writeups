@@ -1,6 +1,8 @@
 # Level 2 -> Level 3: Handling Filenames with Spaces 
+
 ## Objective:
 Open a file in the home directory named `--spaces in this filename--`. The password stored in the file will be used to log into `bandit3`.
+
 ## Key Concepts & Commands:
 - `ls`: Lists all visible files and directories in the current directory.
 - `cat`: Prints all contents of a file to the terminal.
