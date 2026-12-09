@@ -1,4 +1,4 @@
-# Level 28 -> Level 29
+# Level 28 -> Level 29: Inspecting Git Commit History
 
 ## Objective:
 Download the Git repository at `ssh://bandit28-git@bandit.labs.overthewire.org/home/bandit28-git/repo on port 2220`. Use the same password from `bandit28` to access `bandit28-git`. 
