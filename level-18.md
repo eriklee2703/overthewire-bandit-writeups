@@ -1,4 +1,4 @@
-# Level 17 -> Level 18
+# Level 17 -> Level 18: Comparing Files with `diff`
 ## Objective:
 Within the home directory, you must find the only line that has changed between two nearly identical files, `passwords.old` and `passwords.new`. The only line that has been changed is the password used for the next level. The level description says that after solving this level, you should see a message that says "Byebye!" when attempting to connect to `bandit18`.
 
