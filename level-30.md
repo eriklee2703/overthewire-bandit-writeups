@@ -52,7 +52,7 @@ git branch -a
 - The repository contained two remote-tracking branches named `origin/dev` and `origin/sploits-dev`.
 - To switch to these branches, I first needed to create local branches based on them.
 - This can be achieved using the following the command: `git switch -c <local-branch-name> --track origin/<remote-branch-name>`.
-- The `-c` option crerates a new local branch and switches to it, while `--track` connects the local branch to the corresponding remote branch.
+- The `-c` option crerates a new local branch and switches to it, while `--track` connects the local branch to the corresponding remote-tracking branch.
 - I first created `origin/sploits-dev` as a local branch to see if it contained any changes to the `README.md` file. However, there were no changes that revealed the password.
 - I then moved to `origin/dev` to see if contained anything different.
 
