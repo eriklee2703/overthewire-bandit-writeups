@@ -1,4 +1,4 @@
-# Level 6 -> Level 7
+# Level 6 -> Level 7: Searching for Files by Ownership and Size
 ## Objective:
 Locate the password stored somewhere on the server containing all of the following properties: owned by user `bandit7`, owned by group `bandit6`, and 33 bytes in size.
 
