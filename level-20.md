@@ -1,4 +1,4 @@
-# Level 19 -> Level 20
+# Level 19 -> Level 20: Using a SUID Binary to Execute Commands
 ## Objective:
 Use the SetUID executable program in the home directory to access the `bandit20` password file inside the usual `/etc/bandit_pass` directory.
 ## Key Concepts & Commands:
