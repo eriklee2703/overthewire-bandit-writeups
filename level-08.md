@@ -1,4 +1,5 @@
-# Level 7 -> Level 8
+# Level 7 -> Level 8: Searching Files with `grep`
+
 ## Objective:
 The password is stored next to the word "millionth" in a file named `data.txt`, located within the home directory. This password will be used to move on to `bandit8`.
 ## Key Concepts & Commands:
