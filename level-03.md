@@ -1,4 +1,4 @@
-# Level 2 -> Level 3
+# Level 2 -> Level 3: Handling Filenames with Spaces 
 ## Objective:
 Open a file in the home directory named `--spaces in this filename--`. The password stored in the file will be used to log into `bandit3`.
 ## Key Concepts & Commands:
