@@ -1,4 +1,4 @@
-# Level 5 -> Level 6
+# Level 5 -> Level 6: Finding Files by Their Properties
 ## Objective:
 The password is stored in a file somewhere amongst in the `inhere` directory containing the following properties: human-readable, 1033 bytes in size, and not executable.
 
