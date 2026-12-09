@@ -1,4 +1,4 @@
-# Level 23 -> Level 24
+# Level 23 -> Level 24: Exploiting a Cron Job with a Shell Script
 
 ## Objective:
 Investigate the scheduled cron job by examining /etc/cron.d/ and the shell script it executes to understand how it processes and executes scripts placed in a designated directory. This problem will require you to create your own script in order to move on to the next level.
