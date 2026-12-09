@@ -1,4 +1,4 @@
-# Level 32 -> Level 33
+# Level 32 -> Level 33: Escaping the Uppercase Shell with `$0`
 
 ## Objective:
 After all this git stuff, it’s time for another escape. Good luck!
