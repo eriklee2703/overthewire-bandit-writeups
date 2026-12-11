@@ -5,7 +5,8 @@ This repository documents my progress with concepts and commands I needed to kno
 
 ### File Navigation & Parsing (Levels 0–7)
 
-- **Level 0 → 1:** SSH Basics and Remote Login
+- **Level 0:** SSH Basics and Remote Login
+- **Level 0 → 1:**
 - **Level 1 → 2:** Reading Files with Special Characters
 - **Level 2 → 3:** Handling Filenames with Spaces
 - **Level 3 → 4:** Finding Hidden Files
